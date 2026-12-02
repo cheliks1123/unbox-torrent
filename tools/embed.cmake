@@ -1,0 +1,5 @@
+file(READ "${IN}" HEX HEX)
+string(REGEX REPLACE "([0-9a-f][0-9a-f])" "0x\\1," BYTES "${HEX}")
+get_filename_component(D "${OUT}" DIRECTORY)
+file(MAKE_DIRECTORY "${D}")
+file(WRITE "${OUT}" "// generated from ui.html\n#pragma once\nstatic const unsigned char UI_HTML[] = {${BYTES}0x00};\n")
